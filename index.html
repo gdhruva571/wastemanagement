@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartPlate: Food Waste Management for Restaurants</title>
+<style>
+  :root {
+    --bg: #f6f8f4; --card: #ffffff; --text: #1d2b1f; --muted: #5b6b5e;
+    --green: #2e7d32; --green-soft: #e3f1e4; --accent: #f9a825; --border: #d9e2d6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121a14; --card: #1b261d; --text: #e6efe7; --muted: #9db0a0;
+      --green: #66bb6a; --green-soft: #243a27; --accent: #ffca28; --border: #2d3d30;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { background: linear-gradient(135deg, #2e7d32, #1b5e20); color: #fff; padding: 40px 20px; text-align: center; }
+  header h1 { margin: 0 0 8px; font-size: 1.9rem; }
+  header p { margin: 4px 0; opacity: .92; }
+  .badge { display: inline-block; background: rgba(255,255,255,.18); border-radius: 20px;
+           padding: 4px 14px; font-size: .85rem; margin-top: 8px; }
+  main { max-width: 900px; margin: 0 auto; padding: 20px 16px 60px; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+            padding: 22px; margin-top: 18px; }
+  h2 { margin: 0 0 12px; font-size: 1.25rem; color: var(--green); }
+  h2 span { background: var(--green-soft); border-radius: 8px; padding: 2px 10px; margin-right: 8px; font-size: .95rem; }
+  ul { padding-left: 20px; margin: 8px 0; }
+  li { margin: 4px 0; }
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: var(--green-soft); color: var(--green); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .box { background: var(--green-soft); border-radius: 12px; padding: 14px; }
+  .box h3 { margin: 0 0 6px; font-size: 1rem; color: var(--green); }
+  .flow { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 10px; }
+  .node { background: var(--green-soft); border: 2px solid var(--green); border-radius: 10px;
+          padding: 8px 16px; text-align: center; max-width: 520px; width: 100%; font-size: .92rem; }
+  .node.decision { border-color: var(--accent); background: transparent; }
+  .arrow { color: var(--green); font-size: 1.2rem; line-height: 1; }
+  .split { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; width: 100%; }
+  .split .node { flex: 1 1 200px; }
+  .demo label { display: block; font-weight: 600; margin-top: 12px; font-size: .92rem; }
+  .demo select, .demo input[type=number] { width: 100%; padding: 9px; border-radius: 8px;
+          border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 1rem; }
+  .demo input[type=range] { width: 100%; accent-color: var(--green); }
+  .check { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+  button { margin-top: 16px; background: var(--green); color: #fff; border: 0; border-radius: 10px;
+           padding: 11px 20px; font-size: 1rem; cursor: pointer; }
+  button:hover { opacity: .9; }
+  .result { margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .stat { background: var(--green-soft); border-radius: 12px; padding: 12px; text-align: center; }
+  .stat b { display: block; font-size: 1.5rem; color: var(--green); }
+  .stat small { color: var(--muted); }
+  .note { color: var(--muted); font-size: .85rem; margin-top: 10px; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 20px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>SmartPlate</h1>
+  <p>AI-Based Food Waste Management for Restaurants</p>
+  <p>Environmental Studies and E-Waste Management (BCS508) | Sem V: ISE/CSE</p>
+  <span class="badge">Name: Dhruva G &nbsp;|&nbsp; USN: 1RF24CS056</span>
+</header>
+
+<main>
+
+<section>
+  <h2><span>1</span>Environmental Problem</h2>
+  <p>Restaurants throw away large amounts of food every day: over-prepared dishes, spoiled ingredients and plate leftovers. Most of it ends up in landfills, where it rots and releases <b>methane</b>, a greenhouse gas about 25 times stronger than CO<sub>2</sub>, and leachate that pollutes soil and groundwater. The water, energy and land used to grow that food are wasted too. Most restaurants never measure <i>what</i> they waste or <i>why</i>, so the problem stays unmanaged.</p>
+</section>
+
+<section>
+  <h2><span>2</span>Proposed Digital Solution</h2>
+  <p>SmartPlate is a web/mobile dashboard that helps a restaurant predict demand, track waste and redirect surplus food.</p>
+  <div class="grid">
+    <div class="box"><h3>Demand forecasting</h3>AI/ML predicts how many portions of each dish will sell, so the kitchen prepares the right amount.</div>
+    <div class="box"><h3>Waste logging</h3>Staff record waste in a few taps: dish, quantity and reason.</div>
+    <div class="box"><h3>Expiry alerts</h3>Warns when ingredients are close to expiry so they are used first.</div>
+    <div class="box"><h3>Surplus redirection</h3>Edible surplus goes to nearby NGOs; inedible waste goes to compost or biogas units.</div>
+    <div class="box"><h3>Impact report</h3>Shows waste trends, money saved and CO<sub>2</sub> avoided.</div>
+  </div>
+</section>
+
+<section>
+  <h2><span>3</span>Technologies Used</h2>
+  <div class="table-wrap">
+  <table>
+    <tr><th>Layer</th><th>Technology</th><th>Purpose</th></tr>
+    <tr><td>Forecasting</td><td>Python, scikit-learn (Random Forest)</td><td>Predicts daily demand per dish</td></tr>
+    <tr><td>Image recognition (optional)</td><td>CNN, TensorFlow Lite</td><td>Identifies food type from a waste-bin photo</td></tr>
+    <tr><td>Backend</td><td>Flask / FastAPI, PostgreSQL</td><td>Stores logs and serves predictions</td></tr>
+    <tr><td>Frontend</td><td>HTML, CSS, JavaScript / React, Flutter</td><td>Simple dashboard for kitchen staff</td></tr>
+    <tr><td>Notifications</td><td>Firebase Cloud Messaging, SMS</td><td>Expiry alerts and NGO pickup requests</td></tr>
+    <tr><td>Maps</td><td>Google Maps / OpenStreetMap</td><td>Finds nearest NGO or compost unit</td></tr>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2><span>4</span>Input Data and Sources</h2>
+  <div class="table-wrap">
+  <table>
+    <tr><th>Input data</th><th>Possible source</th></tr>
+    <tr><td>Daily sales per dish (history)</td><td>Restaurant POS / billing system</td></tr>
+    <tr><td>Waste logs (dish, kg, reason, time)</td><td>Manual entry by staff, smart scale or photo</td></tr>
+    <tr><td>Ingredient stock and expiry dates</td><td>Inventory records, barcode scan</td></tr>
+    <tr><td>Holidays, festivals, local events</td><td>Public calendar APIs</td></tr>
+    <tr><td>Weather (temperature, rain)</td><td>OpenWeatherMap / IMD</td></tr>
+    <tr><td>Reservations and footfall</td><td>Booking system, Google Popular Times</td></tr>
+    <tr><td>NGO / compost unit locations</td><td>Government NGO directories, OpenStreetMap</td></tr>
+    <tr><td>Emission factor (kg CO<sub>2</sub> per kg food waste)</td><td>FAO / EPA reports</td></tr>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2><span>5</span>How It Works: Input → Processing → Output</h2>
+  <div class="grid">
+    <div class="box"><h3>INPUT</h3>Past sales, waste logs, inventory with expiry dates, weather, events and reservations.</div>
+    <div class="box"><h3>PROCESSING</h3>
+      <ul>
+        <li>Clean and merge data</li>
+        <li>Create features: weekday, holiday, weather, 7-day average</li>
+        <li>ML model predicts tomorrow's portions</li>
+        <li>Compare with stock and expiry dates</li>
+        <li>Analyse waste by dish and reason</li>
+        <li>Decide: NGO, compost or biogas</li>
+        <li>Compute CO<sub>2</sub> avoided</li>
+      </ul>
+    </div>
+    <div class="box"><h3>OUTPUT</h3>
+      <ul>
+        <li>Recommended prep quantity per dish</li>
+        <li>Expiry and use-first alerts</li>
+        <li>Automatic surplus pickup request</li>
+        <li>Dashboard of trends and savings</li>
+        <li>Weekly manager report</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="margin-top:22px">Flowchart</h3>
+  <div class="flow">
+    <div class="node">Input: POS sales, waste logs, inventory, weather, events</div>
+    <div class="arrow">↓</div>
+    <div class="node">Data cleaning and merging</div>
+    <div class="arrow">↓</div>
+    <div class="node">Feature engineering</div>
+    <div class="arrow">↓</div>
+    <div class="split">
+      <div class="node">ML demand forecast per dish<br>→ Recommended prep quantity</div>
+      <div class="node">Expiry check<br>→ Use-first alerts</div>
+      <div class="node">Waste analysis by dish and reason</div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="node decision">Is the surplus edible?</div>
+    <div class="split">
+      <div class="node">Yes: notify nearest NGO / food bank</div>
+      <div class="node">No: send to compost / biogas unit</div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="node">Dashboard and weekly report: cost saved and CO<sub>2</sub> avoided</div>
+  </div>
+</section>
+
+<section>
+  <h2><span>6</span>Expected Environmental Benefits</h2>
+  <ul>
+    <li><b>Less food in landfills:</b> accurate preparation can cut kitchen overproduction by an estimated 20 to 30 percent.</li>
+    <li><b>Lower methane emissions:</b> less rotting food means fewer greenhouse gases.</li>
+    <li><b>Resource conservation:</b> saved food saves the water, energy, fertilizer and land used to produce it.</li>
+    <li><b>Surplus reaches people, not bins:</b> edible leftovers feed communities through NGOs.</li>
+    <li><b>Circular waste handling:</b> unavoidable waste becomes compost or biogas instead of landfill pollution.</li>
+  </ul>
+</section>
+
+<section class="demo">
+  <h2><span>7</span>Working Prototype (try it)</h2>
+  <p>This demo uses a simple rule-based model to show how SmartPlate recommends how much to cook. The real system would replace it with a trained ML model.</p>
+
+  <label for="dish">Dish</label>
+  <select id="dish">
+    <option value="60">Veg Biryani (usual demand ~60)</option>
+    <option value="45">Paneer Butter Masala (~45)</option>
+    <option value="50">Masala Dosa (~50)</option>
+    <option value="40">Chicken Curry (~40)</option>
+  </select>
+
+  <label for="day">Day of week</label>
+  <select id="day">
+    <option value="1">Monday</option><option value="1">Tuesday</option>
+    <option value="1">Wednesday</option><option value="1">Thursday</option>
+    <option value="1.1">Friday</option><option value="1.4" selected>Saturday</option>
+    <option value="1.4">Sunday</option>
+  </select>
+
+  <label for="temp">Temperature: <span id="tempVal">30</span> °C</label>
+  <input type="range" id="temp" min="15" max="42" value="30">
+
+  <div class="check"><input type="checkbox" id="rain"><label for="rain" style="margin:0">It is raining</label></div>
+
+  <label for="usual">Portions the kitchen usually prepares</label>
+  <input type="number" id="usual" value="75" min="1">
+
+  <button id="calc">Get recommendation</button>
+
+  <div class="result" id="result" hidden>
+    <div class="stat"><b id="rPred">0</b><small>Predicted demand</small></div>
+    <div class="stat"><b id="rPrep">0</b><small>Recommended to prepare</small></div>
+    <div class="stat"><b id="rSave">0</b><small>Portions of waste avoided</small></div>
+    <div class="stat"><b id="rCo2">0</b><small>kg CO<sub>2</sub>e avoided</small></div>
+  </div>
+  <p class="note">Assumptions: 0.35 kg per portion, 2.5 kg CO<sub>2</sub>e per kg of food waste, 10% safety buffer. Illustrative values only.</p>
+</section>
+
+<section>
+  <h2>Limitations and Future Scope</h2>
+  <ul>
+    <li>The demo uses assumed values; real accuracy depends on real restaurant data.</li>
+    <li>Future: photo-based waste detection, smart weighing scales, a mobile app and integration with food delivery platforms.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>SmartPlate | EVS Assignment (BCS508) | Prototype for academic purposes</footer>
+
+<script>
+  var temp = document.getElementById("temp");
+  temp.addEventListener("input", function () {
+    document.getElementById("tempVal").textContent = temp.value;
+  });
+
+  document.getElementById("calc").addEventListener("click", function () {
+    var base = parseFloat(document.getElementById("dish").value);
+    var dayFactor = parseFloat(document.getElementById("day").value);
+    var t = parseFloat(temp.value);
+    var rain = document.getElementById("rain").checked;
+    var usual = parseInt(document.getElementById("usual").value, 10) || 0;
+
+    var tempFactor = t > 35 ? 0.92 : (t < 20 ? 0.95 : 1);
+    var rainFactor = rain ? 0.8 : 1;
+
+    var predicted = Math.round(base * dayFactor * tempFactor * rainFactor);
+    var prepare = Math.round(predicted * 1.1);
+    var saved = Math.max(usual - prepare, 0);
+    var co2 = (saved * 0.35 * 2.5).toFixed(1);
+
+    document.getElementById("rPred").textContent = predicted;
+    document.getElementById("rPrep").textContent = prepare;
+    document.getElementById("rSave").textContent = saved;
+    document.getElementById("rCo2").textContent = co2;
+    document.getElementById("result").hidden = false;
+  });
+</script>
+</body>
+</html>
